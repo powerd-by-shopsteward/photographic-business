@@ -5114,17 +5114,7 @@ async function loadBrandName() {
       console.warn("🟡 Database returned 0 rows. Using fallback.");
       headerEl.textContent = 'ELITE FRAME PRODUCTION';
     }
-     // 🚨 DYNAMIC FAVICON CODE
-      if (studio.logo_url) {
-        let link = document.querySelector("link[rel~='icon']");
-        if (!link) {
-          link = document.createElement('link');
-          link.rel = 'icon';
-          document.head.appendChild(link);
-        }
-        link.href = studio.logo_url;
-      }
-    }
+     
   } catch (err) {
     console.error("🔴 Caught error in loadBrandName:", err);
     headerEl.textContent = 'ELITE FRAME PRODUCTION';
