@@ -5114,22 +5114,7 @@ async function loadBrandName() {
       console.warn("🟡 Database returned 0 rows. Using fallback.");
       headerEl.textContent = 'ELITE FRAME PRODUCTION';
     }
-  } catch (err) {
-    console.error("🔴 Caught error in loadBrandName:", err);
-    headerEl.textContent = 'ELITE FRAME PRODUCTION';
-  }
-}
-async function loadBrandName() {
-  try {
-    const { data, error } = await db.from('studio').select('name, logo_url').limit(1);
-    if (error) throw error;
-
-    if (data && data.length > 0) {
-      const studio = data[0];
-      
-      // ... (your existing header logo code) ...
-
-      // 🚨 DYNAMIC FAVICON CODE
+     // 🚨 DYNAMIC FAVICON CODE
       if (studio.logo_url) {
         let link = document.querySelector("link[rel~='icon']");
         if (!link) {
@@ -5141,7 +5126,11 @@ async function loadBrandName() {
       }
     }
   } catch (err) {
-    // ...
+    console.error("🔴 Caught error in loadBrandName:", err);
+    headerEl.textContent = 'ELITE FRAME PRODUCTION';
+  }
+}
+
 // =====================================================================
 // ===== START =====
 // =====================================================================
