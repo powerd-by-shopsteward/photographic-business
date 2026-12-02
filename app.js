@@ -5119,6 +5119,29 @@ async function loadBrandName() {
     headerEl.textContent = 'ELITE FRAME PRODUCTION';
   }
 }
+async function loadBrandName() {
+  try {
+    const { data, error } = await db.from('studio').select('name, logo_url').limit(1);
+    if (error) throw error;
+
+    if (data && data.length > 0) {
+      const studio = data[0];
+      
+      // ... (your existing header logo code) ...
+
+      // 🚨 DYNAMIC FAVICON CODE
+      if (studio.logo_url) {
+        let link = document.querySelector("link[rel~='icon']");
+        if (!link) {
+          link = document.createElement('link');
+          link.rel = 'icon';
+          document.head.appendChild(link);
+        }
+        link.href = studio.logo_url;
+      }
+    }
+  } catch (err) {
+    // ...
 // =====================================================================
 // ===== START =====
 // =====================================================================
